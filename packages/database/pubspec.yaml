@@ -1,4 +1,4 @@
-name: database
+﻿name: database
 description: "Database layer using Drift for local data storage and management."
 version: 0.0.1
 resolution: workspace
@@ -12,12 +12,12 @@ dependencies:
   meta: any
   l: any
 
-  drift: ^2.31.0
-  drift_flutter: ^0.2.8
+  drift: ^2.35.0
+  drift_flutter: ^0.3.1
   drift_db_viewer: ^2.1.0
 
 dev_dependencies:
   lints: ^6.1.0
-  test: ^1.23.0
+  test: ^1.31.2
   build_runner: any
-  drift_dev: ^2.31.0
+  drift_dev: ^2.35.0

@@ -72,7 +72,7 @@ dependencies:
   # Logging
   l: ^5.0.1
   # sentry_flutter: ^8.12.0
-  stack_trace: 1.12.1
+  stack_trace: ^1.12.2
 
   # Desktop
   win32: ^6.2.0
