@@ -1,4 +1,4 @@
-name: novaforge_starter
+﻿name: novaforge_starter
 description: "Production-ready template for Flutter applications"
 publish_to: 'none'
 version: 0.0.1
@@ -90,6 +90,8 @@ dependencies:
   url_launcher: ^6.3.2
   rxdart: ^0.28.0
   uuid: ^4.5.3
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
 
 dev_dependencies:
   flutter_test:

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:novaforge_starter/src/common/util/app_zone.dart';
 import 'package:novaforge_starter/src/common/util/error_util.dart';
 import 'package:novaforge_starter/src/common/widget/application.dart';

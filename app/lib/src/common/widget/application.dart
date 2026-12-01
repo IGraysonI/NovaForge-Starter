@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:localization/localization.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:localization/localization.dart' hide GlobalCupertinoLocalizations, GlobalMaterialLocalizations;
+import 'package:material_ui/material_ui.dart';
 import 'package:novaforge_starter/src/common/router/router_state_mixin.dart';
 import 'package:novaforge_starter/src/common/widget/window_scope.dart';
 import 'package:novaforge_starter/src/feature/settings/widget/application_settings_scope.dart';

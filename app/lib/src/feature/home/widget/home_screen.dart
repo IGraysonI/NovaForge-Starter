@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:localization/localization.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:novaforge_starter/src/common/widget/common_actions.dart';
 
 /// {@template home_screen}
