@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:novaforge_starter/src/common/router/routes.dart';
+import 'package:novaforge_starter/src/common/router/enum/routes.dart';
 import 'package:octopus/octopus.dart';
 
 /// {@template developer_button}

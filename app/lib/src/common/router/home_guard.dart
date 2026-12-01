@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:novaforge_starter/src/common/router/routes.dart';
+import 'package:novaforge_starter/src/common/router/enum/routes.dart';
 import 'package:octopus/octopus.dart';
 
 /// {@template home_guard}
