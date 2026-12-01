@@ -8,6 +8,10 @@ import 'package:novaforge_starter/src/common/model/app_metadata.dart';
 import 'package:novaforge_starter/src/common/model/dependencies.dart';
 import 'package:novaforge_starter/src/common/util/screen_util.dart';
 import 'package:novaforge_starter/src/constants/pubspec.yaml.g.dart';
+import 'package:novaforge_starter/src/feature/developer/controller/logs_controller.dart';
+import 'package:novaforge_starter/src/feature/developer/data/logs_datasource.dart';
+import 'package:novaforge_starter/src/feature/developer/data/logs_repository.dart';
+import 'package:novaforge_starter/src/feature/developer/service/logs_collector.dart';
 import 'package:novaforge_starter/src/feature/initialization/platform/platform_initialization.dart';
 import 'package:novaforge_starter/src/feature/settings/controller/application_settings_controller.dart';
 import 'package:novaforge_starter/src/feature/settings/data/application_settings_datasource.dart';
@@ -65,25 +69,11 @@ final Map<String, _InitializationStep> _initializationSteps = <String, _Initiali
   'Restore settings': (_) {},
   'Initialize shared preferences': (dependencies) async =>
       dependencies.sharedPreferences = await SharedPreferences.getInstance(),
-  'Connect to database': (dependencies) async =>
-      // (dependencies.database = Config.inMemoryDatabase ? Database.memory() : Database.lazy()).refresh(),
-      dependencies.database = SqlDatabase.defaults(),
-  'Shrink database': (dependencies) async {
-    // TODO: Implement database shrinking
-    // await dependencies.database.customStatement('VACUUM;');
-    // await dependencies.database.transaction(() async {
-    //   final log =
-    //       await (dependencies.database.select<LogTbl, LogTblData>(dependencies.database.logTbl)
-    //             ..orderBy([(tbl) => OrderingTerm(expression: tbl.id, mode: OrderingMode.desc)])
-    //             ..limit(1, offset: 1000))
-    //           .getSingleOrNull();
-    //   if (log != null) {
-    //     await (dependencies.database.delete(
-    //       dependencies.database.logTbl,
-    //     )..where((tbl) => tbl.time.isSmallerOrEqualValue(log.time))).go();
-    //   }
-    // });
-    // if (DateTime.now().second % 10 == 0) await dependencies.database.customStatement('VACUUM;');
+  'Connect to database': (dependencies) async => dependencies.database = SqlDatabase.defaults(),
+  'Start logs collection': (dependencies) async {
+    final logsRepository = LogsRepositoryImpl(LogsDatasourceImpl(SqlDatabaseSource(dependencies.database)));
+    await LogsCollector(logsRepository: logsRepository).start();
+    dependencies.logsController = LogsController(logsRepository: logsRepository);
   },
   // 'Migrate app from previous version': (dependencies) => AppMigrator.migrate(dependencies.database),
   'Prepare application settings controller': (dependencies) async {
@@ -102,55 +92,6 @@ final Map<String, _InitializationStep> _initializationSteps = <String, _Initiali
       applicaitonSettingsRepository: applicationSettingsRepository,
       initialState: initialState,
     );
-  },
-  'Collect logs': (dependencies) async {
-    // TODO: Implement log collection
-    //   await (dependencies.database.select<LogTbl, LogTblData>(dependencies.database.logTbl)
-    //         ..orderBy([(tbl) => OrderingTerm(expression: tbl.time, mode: OrderingMode.desc)])
-    //         ..limit(LogBuffer.bufferLimit))
-    //       .get()
-    //       .then<List<LogMessage>>(
-    //         (logs) => logs
-    //             .map<LogMessage>(
-    //               (l) => l.stack != null
-    //                   ? LogMessageError(
-    //                       timestamp: DateTime.fromMillisecondsSinceEpoch(l.time * 1000),
-    //                       level: LogLevel.fromValue(l.level),
-    //                       message: l.message,
-    //                       stackTrace: StackTrace.fromString(l.stack!),
-    //                     )
-    //                   : LogMessageVerbose(
-    //                       timestamp: DateTime.fromMillisecondsSinceEpoch(l.time * 1000),
-    //                       level: LogLevel.fromValue(l.level),
-    //                       message: l.message,
-    //                     ),
-    //             )
-    //             .toList(growable: false),
-    //       )
-    //       .then<void>(LogBuffer.instance.addAll);
-    //   l
-    //       .bufferTime(const Duration(seconds: 1))
-    //       .where((logs) => logs.isNotEmpty)
-    //       .listen(LogBuffer.instance.addAll, cancelOnError: false);
-    //   l
-    //       .map<LogTblCompanion>(
-    //         (log) => LogTblCompanion.insert(
-    //           level: log.level.level,
-    //           message: log.message.toString(),
-    //           time: Value<int>(log.timestamp.millisecondsSinceEpoch ~/ 1000),
-    //           stack: Value<String?>(switch (log) {
-    //             LogMessageError l => l.stackTrace.toString(),
-    //             _ => null,
-    //           }),
-    //         ),
-    //       )
-    //       .bufferTime(const Duration(seconds: 5))
-    //       .where((logs) => logs.isNotEmpty)
-    //       .listen(
-    //         (logs) =>
-    //             dependencies.database.batch((batch) => batch.insertAll(dependencies.database.logTbl, logs)).ignore(),
-    //         cancelOnError: false,
-    //       );
   },
   'Log app initialized': (_) {},
 };
