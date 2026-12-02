@@ -14,12 +14,7 @@ Future<void> _mobileInitialization() async {
   // Set the app to be full-screen (no buttons, bar or notifications on top).
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   // Set the preferred orientation of the app to landscape only.
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    // FIXME: Causes application to launch in landscape mode on Android while phone is in portrait mode
-    // DeviceOrientation.landscapeLeft,
-    // DeviceOrientation.landscapeRight,
-  ]);
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 }
 
 Future<void> _desktopInitialization() async {
