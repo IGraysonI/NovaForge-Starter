@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:novaforge_starter/src/feature/developer/widget/developer_screen.dart';
 import 'package:novaforge_starter/src/feature/home/widget/home_screen.dart';
 import 'package:novaforge_starter/src/feature/settings/widget/settings_screen.dart';

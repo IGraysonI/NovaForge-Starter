@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:novaforge_starter/src/common/router/routes.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:novaforge_starter/src/common/router/enum/routes.dart';
 import 'package:octopus/octopus.dart';
 
 /// {@template settings_button}
@@ -12,7 +12,6 @@ class SettingsButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IconButton(
     icon: const Icon(Icons.settings),
-    // TODO: Add localization
     // tooltip: Localization.of(context).settings,
     tooltip: 'Settings',
     onPressed: () => Octopus.of(context).push(Routes.settings),

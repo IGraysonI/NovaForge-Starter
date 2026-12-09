@@ -1,8 +1,11 @@
+// ignore_for_file: experimental_member_use
+
 import 'package:database/database.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:novaforge_starter/src/common/model/dependencies.dart';
 import 'package:novaforge_starter/src/constants/pubspec.yaml.g.dart';
+import 'package:novaforge_starter/src/feature/developer/widget/logs_dialog.dart';
 import 'package:octopus/octopus.dart';
 import 'package:ui/ui.dart';
 import 'package:url_launcher/url_launcher_string.dart' as url_launcher;
@@ -19,7 +22,6 @@ class DeveloperScreen extends StatelessWidget {
     body: CustomScrollView(
       slivers: <Widget>[
         // --- App bar --- //
-        // TODO: Add localization for the title and remove the const constructor.
         // SliverAppBar(title: Text(Localization.of(context).developer), pinned: true, floating: true, snap: true),
         SliverAppBar(title: Text('Developer'), pinned: true, floating: true, snap: true),
 
@@ -279,10 +281,7 @@ class _ShowLogsScreenTile extends StatelessWidget {
       child: ListTile(
         title: const Text('Logs'),
         subtitle: const Text('Show logs.', maxLines: 1, overflow: TextOverflow.ellipsis),
-        // onTap: () => LogsDialog.show(context).ignore(),
-        onTap: () {
-          // TODO: Restore
-        },
+        onTap: () => LogsDialog.show(context).ignore(),
       ),
     ),
   );

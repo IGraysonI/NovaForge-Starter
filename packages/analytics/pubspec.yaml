@@ -1,4 +1,4 @@
-name: analytics
+﻿name: analytics
 description: "Package for analytics and tracking features in the application."
 version: 0.0.1
 homepage:
@@ -14,6 +14,7 @@ dependencies:
     sdk: flutter
   collection: any
   meta: any
+  material_ui: ^1.12.0
 
 dev_dependencies:
   flutter_test:

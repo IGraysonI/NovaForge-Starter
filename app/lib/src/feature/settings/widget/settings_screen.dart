@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta/meta.dart';
 import 'package:novaforge_starter/src/feature/settings/widget/application_settings_scope.dart';
 import 'package:octopus/octopus.dart';

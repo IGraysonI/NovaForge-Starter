@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:database/src/schema/base_schema.dart';
+import 'package:database/src/tables/tables.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:l/l.dart';
 
@@ -11,7 +12,9 @@ export 'package:drift/drift.dart' hide Column, JsonKey;
 
 part 'sql_database.g.dart';
 
-const List<Type> _driftTables = <Type>[];
+const List<Type> _driftTables = <Type>[
+  Logs,
+];
 
 @DriftDatabase(tables: _driftTables)
 class SqlDatabase extends _$SqlDatabase {
@@ -53,7 +56,8 @@ class SqlDatabase extends _$SqlDatabase {
     try {
       final migrator = Migrator(attachedDatabase);
       await _recreateDb(migrator);
-    } on Exception catch (e, _) {
+    } on Exception catch (e, s) {
+      l.e('Failed to recreate database: $e', s);
       return false;
     }
     return true;
