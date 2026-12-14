@@ -37,6 +37,9 @@ Cover with tests in order of priority:
 3. **Widget** — critical UI scenarios (widget tests)
 
 A fixed defect gets a regression test (`*_regression_test.dart`).
+A feature is complete only when its Control and DataSource are covered by tests. A bug fix starts with a test that reproduces the bug. A change in behaviour updates the affected tests in the same commit; a refactoring leaves existing tests passing without changes to their expectations. Repositories that only delegate to the DataSource are not tested.
+
+Test doubles and layout follow `documentation/adr/2026-12-09-testing-strategy.md`.
 
 ### 5. Code Review
 

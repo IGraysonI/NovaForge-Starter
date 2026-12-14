@@ -317,7 +317,12 @@ Compile-time values are read with `String.fromEnvironment` / `bool.fromEnvironme
 
 ## Testing
 
-Tests mirror the structure of `lib/src` in the `test/` folder of the app or package. Cover, in order of priority: controllers and validators (business logic); repositories, data sources and DAOs; critical UI scenarios. Regression tests are named with the `_regression_test.dart` suffix and reference the fixed defect in their description.
+Unit and widget tests live in `app/test/` with the same structure as `app/lib/src/`. Integration tests live in `app/integration_test/`, package tests in `packages/<name>/test/`. Cover with tests:
+- Business logic (Control)
+- Repository (only when it contains logic beyond delegating to the DataSource) and DataSource
+- Critical UI scenarios
+
+Each layer is tested against the layer directly below it: Control and Repository with `mocktail` mocks of the lower interface, DataSource and DAO with a real database over in-memory Drift. Tests verify with `expect` and never use `print`. Rationale and setup: `documentation/adr/2026-12-09-testing-strategy.md`.
 
 ```
 app/test/
