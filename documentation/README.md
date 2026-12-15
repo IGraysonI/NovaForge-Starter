@@ -16,11 +16,11 @@ Reference material:
 | File | Purpose |
 |------|---------|
 | [architecture/domain_structure.md](architecture/domain_structure.md) | Bounded contexts, their boundaries and interaction rules |
-| [fmcg_terms.md](fmcg_terms.md) | Glossary of architectural and domain terms |
+| [glossary.md](glossary.md) | Glossary of architectural and domain terms |
 | [features.md](features.md) | Actual behaviour of each feature as implemented |
 | [legacy.md](legacy.md) | Known deviations of existing code from the conventions |
 | [potential_problems.md](potential_problems.md) | Code that works now but may fail under changed conditions |
-| [adr/](adr/) | Architecture Decision Records |
+| `adr/` | Architecture Decision Records (created with the first ADR) |
 | [refactoring/](refactoring/) | Approved refactoring plans |
 
 The changelog format is defined by `CHANGELOG.md` in the repository root.

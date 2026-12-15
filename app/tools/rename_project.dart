@@ -7,7 +7,7 @@ const String _defaultName = 'novaforge_starter';
 const String _defaultOrganization = 'dev.flutter.template';
 const String _defaultDescription = 'Production-ready template for Flutter applications';
 
-/// dart run tool/dart/rename_project.dart --name="qqq" --organization="www" --description="eee"
+/// dart run app/tools/rename_project.dart --name="qqq" --organization="www" --description="eee"
 void main([List<String>? args]) {
   if (args == null || args.isEmpty) _throwArguments();
   String? extractArg(String key) {

@@ -1,4 +1,4 @@
-# Terminology — NovaForge Starter
+# Glossary — NovaForge Starter
 
 A short glossary for consistent naming in models, contracts and discussions. The first section is architectural and stays valid for every project created from the template. The second section is filled by the product: names of models, repositories and controllers are taken from it.
 

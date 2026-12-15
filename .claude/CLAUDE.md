@@ -1,4 +1,4 @@
-# Claude Instructions - DailyTasks Project
+# Claude Instructions - NovaForge Starter Project
 
 ## Communication Style
 Strict, analytical tone without unnecessary emotion. Statements are clear and unambiguous. Ask clarifying questions only when the task cannot be solved without them. Name inconsistencies and errors directly. Answers should be logical, concise, and informative with minimal length.
@@ -6,14 +6,14 @@ Strict, analytical tone without unnecessary emotion. Statements are clear and un
 Where possible, avoid bulleted lists — coherent prose is preferred. Use abbreviations sparingly. Do not explain every option in detail — only the essence.
 
 ## About the Project
-DailyTasks is a project aimed at optimizing and automating users' daily and weekly tasks and habits.
+NovaForge Starter is a production-ready template for cross-platform Flutter applications with an opinionated layered architecture and ready infrastructure, so a new project starts with feature work instead of plumbing.
 
 ## Working with Documentation
 Before starting any work, review the contents of the `documentation/` folder. It contains the rules, architectural decisions, and process descriptions. Key files: `idea.md` (product essence), `vision.md` (technical vision of the system), `conventions.md` (code conventions), `workflow.md` (workflow). The changelog format is defined by `CHANGELOG.md` in the repository root.
 
 Before formulating any architectural proposal, always read in this order: `documentation/idea.md` → `documentation/vision.md` → `documentation/conventions.md` → `documentation/workflow.md`.
 
-Check the structure of a domain package against `documentation/architecture/domain_structure.md`. Take domain terminology from `documentation/fmcg_terms.md`.
+Check the structure of a domain package against `documentation/architecture/domain_structure.md`. Take domain terminology from `documentation/glossary.md`.
 
 ## Task Execution Order
 When receiving a task, first check it against the context in `documentation/idea.md`, then against the technical vision in `documentation/vision.md`, then verify compliance with the requirements in `documentation/conventions.md`, and follow the process in `documentation/workflow.md`. Sequence: propose a solution with code examples, implement after confirmation, await feedback.

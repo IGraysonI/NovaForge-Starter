@@ -10,7 +10,7 @@ Before implementation, clarify the requirements: identify the feature's bounded 
 
 ### 2. Architectural Design
 
-If the feature requires a significant architectural change, record the decision in `documentation/adr/NNNN-{name}.md` using the template in `adr/README.md`: context, decision, consequences.
+If the feature requires a significant architectural change, record the decision in `documentation/adr/NNNN-{name}.md`: context, decision, consequences.
 
 If refactoring is planned as part of the implementation, record the plan in `documentation/refactoring/{name}.md` using the template in `refactoring/README.md`. Refactoring does not start without approval.
 
@@ -39,8 +39,6 @@ Cover with tests in order of priority:
 A fixed defect gets a regression test (`*_regression_test.dart`).
 A feature is complete only when its Control and DataSource are covered by tests. A bug fix starts with a test that reproduces the bug. A change in behaviour updates the affected tests in the same commit; a refactoring leaves existing tests passing without changes to their expectations. Repositories that only delegate to the DataSource are not tested.
 
-Test doubles and layout follow `documentation/adr/2026-12-09-testing-strategy.md`.
-
 ### 5. Code Review
 
 Review criteria: compliance with the architecture (layering, context boundaries, coupling); compliance with `conventions.md` (structure, naming, imports); tests for critical logic; error handling translated into state; disposal of controllers, subscriptions and streams; performance; comments on non-trivial logic; documentation updated.
@@ -57,7 +55,7 @@ After approval: CI passes (analysis, tests, formatting), `CHANGELOG.md` in the r
 | Bounded contexts or their dependencies | `architecture/domain_structure.md` |
 | Behaviour of a feature | its section in `features.md` |
 | Workflow or code rules | `workflow.md`, `conventions.md` |
-| New domain term | `fmcg_terms.md` |
+| New domain term | `glossary.md` |
 | Discovered deviation from the conventions | `legacy.md` |
 | Discovered risk in working code | `potential_problems.md` |
 

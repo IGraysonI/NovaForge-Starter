@@ -322,7 +322,7 @@ Unit and widget tests live in `app/test/` with the same structure as `app/lib/sr
 - Repository (only when it contains logic beyond delegating to the DataSource) and DataSource
 - Critical UI scenarios
 
-Each layer is tested against the layer directly below it: Control and Repository with `mocktail` mocks of the lower interface, DataSource and DAO with a real database over in-memory Drift. Tests verify with `expect` and never use `print`. Rationale and setup: `documentation/adr/2026-12-09-testing-strategy.md`.
+Each layer is tested against the layer directly below it: Control and Repository with `mocktail` mocks of the lower interface, DataSource and DAO with a real database over in-memory Drift. Tests verify with `expect` and never use `print`.
 
 ```
 app/test/
